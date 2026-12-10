@@ -1,0 +1,159 @@
+/* 섹션 앵커 이동 시 고정 헤더에 가려지지 않도록 */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+/* 섹션 제목 공통 스타일 */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.875rem;
+  font-weight: 800;
+  margin-bottom: 3rem;
+}
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 2.25rem;
+  }
+}
+.section-title::after {
+  content: "";
+  height: 4px;
+  width: 3rem;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #2563eb, #38bdf8);
+}
+
+/* 네비게이션 링크 */
+.nav-link {
+  position: relative;
+  color: #475569;
+  transition: color 0.2s;
+}
+.dark .nav-link {
+  color: #cbd5e1;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: #2563eb;
+}
+.dark .nav-link:hover,
+.dark .nav-link.active {
+  color: #38bdf8;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #2563eb;
+  transition: width 0.25s;
+}
+.nav-link.active::after,
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* 스크롤 등장 애니메이션 */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 스킬 카드 */
+.skill-card {
+  padding: 2rem;
+  border-radius: 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+.dark .skill-card {
+  background: #0f172a;
+  border-color: #334155;
+}
+.skill-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+/* 프로젝트 카드 */
+.project-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+.dark .project-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+.project-thumb {
+  height: 11rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.project-card .p-6 {
+  padding: 1.5rem;
+}
+
+/* 태그 */
+.tag {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.dark .tag {
+  background: rgba(14, 165, 233, 0.15);
+  color: #7dd3fc;
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+
+/* 동작 줄이기 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="강남규 - 프론트엔드 개발자 프로필" />
+  <title>강남규 | 프론트엔드 개발자</title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+
+  <!-- Header / Navigation -->
+  <header id="header" class="fixed inset-x-0 top-0 z-50 backdrop-blur-md bg-white/70 dark:bg-slate-900/70 border-b border-slate-200/60 dark:border-slate-700/60">
+    <nav class="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
+      <a href="#home" class="text-2xl font-extrabold text-blue-600 dark:text-sky-400">강남규</a>
+
+      <!-- Desktop menu -->
+      <ul class="hidden md:flex items-center gap-10 text-lg font-semibold">
+        <li><a href="#home" data-nav class="nav-link">홈</a></li>
+        <li><a href="#about" data-nav class="nav-link">소개</a></li>
+        <li><a href="#skills" data-nav class="nav-link">기술</a></li>
+        <li><a href="#projects" data-nav class="nav-link">프로젝트</a></li>
+        <li><a href="#contact" data-nav class="nav-link">연락</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="다크모드 전환"
+          class="p-2 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+
+        <button id="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"
+          class="md:hidden p-2 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+      <ul class="flex flex-col px-6 py-4 gap-3 text-base font-medium">
+        <li><a href="#home" data-nav class="nav-link block py-1">홈</a></li>
+        <li><a href="#about" data-nav class="nav-link block py-1">소개</a></li>
+        <li><a href="#skills" data-nav class="nav-link block py-1">기술</a></li>
+        <li><a href="#projects" data-nav class="nav-link block py-1">프로젝트</a></li>
+        <li><a href="#contact" data-nav class="nav-link block py-1">연락</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-16">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-br from-blue-50 via-white to-sky-100 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950"></div>
+      <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-blue-400/20 blur-3xl -z-10"></div>
+      <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-sky-400/20 blur-3xl -z-10"></div>
+
+      <div class="mx-auto max-w-6xl px-6 py-24 reveal">
+        <p class="text-blue-600 dark:text-sky-400 font-semibold tracking-wide mb-4">Hello, I'm</p>
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-4">강남규</h1>
+        <p class="text-2xl md:text-3xl font-semibold text-slate-600 dark:text-slate-300 mb-6">프론트엔드 개발자</p>
+        <p class="max-w-xl text-slate-500 dark:text-slate-400 leading-relaxed mb-10">
+          사용자가 쓰기 편한 화면을 만드는 것을 즐깁니다. 깔끔한 코드와 세심한 UI로 좋은 경험을 전달합니다.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#projects" class="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 text-white font-semibold shadow-lg shadow-blue-500/30 hover:-translate-y-0.5 transition">프로젝트 보기</a>
+          <a href="#contact" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-600 font-semibold hover:bg-white dark:hover:bg-slate-800 transition">연락하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-24">
+      <div class="mx-auto max-w-6xl px-6 reveal">
+        <h2 class="section-title">About</h2>
+        <div class="grid md:grid-cols-3 gap-8 items-start">
+          <div class="md:col-span-1">
+            <div class="w-full aspect-square max-w-xs mx-auto rounded-3xl bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center text-white text-6xl font-extrabold shadow-xl shadow-blue-500/20">
+              강
+            </div>
+          </div>
+          <div class="md:col-span-2 space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p>안녕하세요, 프론트엔드 개발자 <strong class="text-slate-900 dark:text-white">강남규</strong>입니다.</p>
+            <p>웹 표준을 바탕으로 한 마크업과 사용자 중심의 인터페이스 구현에 관심이 많습니다. 실제 서비스를 만드는 과정에서 기획자와 디자이너와 소통하며 더 나은 결과물을 만들어 가고 있습니다.</p>
+            <p class="text-sm text-slate-400">* 자기소개 문구는 추후 실제 내용으로 수정하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-24 bg-white dark:bg-slate-800/40">
+      <div class="mx-auto max-w-6xl px-6 reveal">
+        <h2 class="section-title">Skills</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="skill-card group">
+            <div class="skill-icon bg-orange-100 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400">
+              <span class="text-xl font-extrabold">&lt;/&gt;</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">HTML</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">시맨틱 마크업으로 접근성과 SEO를 고려한 구조를 설계합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-24">
+      <div class="mx-auto max-w-6xl px-6 reveal">
+        <h2 class="section-title">Projects</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <article class="project-card">
+            <div class="project-thumb bg-gradient-to-br from-blue-600 to-sky-400">
+              <span class="text-5xl">📱</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">회사 어플 제작</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">회사 서비스를 위한 모바일 어플리케이션 UI를 제작했습니다.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-thumb bg-gradient-to-br from-sky-500 to-blue-700">
+              <span class="text-5xl">🏢</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">회사 소개 웹페이지</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">(자리표시) 회사 소개와 채용 정보를 담은 반응형 웹페이지입니다.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag">HTML</span>
+                <span class="tag">Tailwind CSS</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-thumb bg-gradient-to-br from-indigo-500 to-blue-600">
+              <span class="text-5xl">📊</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">관리자 대시보드 UI</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">(자리표시) 데이터를 한눈에 볼 수 있는 관리자 화면입니다.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag">HTML</span>
+                <span class="tag">JavaScript</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24 bg-white dark:bg-slate-800/40">
+      <div class="mx-auto max-w-6xl px-6 reveal text-center">
+        <h2 class="section-title justify-center">Contact</h2>
+        <p class="text-2xl font-bold text-slate-800 dark:text-white mb-2">강남규</p>
+        <p class="text-slate-500 dark:text-slate-400 mb-10">프론트엔드 개발자 · 함께 이야기 나누고 싶다면 언제든 연락주세요.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="mailto:example@email.com" class="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition">이메일 보내기</a>
+          <a href="https://github.com/" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-600 font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 border-t border-slate-200 dark:border-slate-700">
+    <p class="text-center text-sm text-slate-500 dark:text-slate-400">© 2026 강남규. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
